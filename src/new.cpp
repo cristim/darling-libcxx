@@ -168,6 +168,38 @@ operator delete[] (void* ptr, size_t) noexcept
     ::operator delete[](ptr);
 }
 
+// Typed allocation overloads emitted by Apple clang for macOS 26 binaries.
+// The descriptor only carries allocator hints, so these forward to the untyped operators.
+namespace std { enum class __type_descriptor_t : uint64_t {}; }
+
+_LIBCPP_WEAK
+void *
+operator new(std::size_t size, std::__type_descriptor_t) _THROW_BAD_ALLOC
+{
+    return ::operator new(size);
+}
+
+_LIBCPP_WEAK
+void *
+operator new[](std::size_t size, std::__type_descriptor_t) _THROW_BAD_ALLOC
+{
+    return ::operator new[](size);
+}
+
+_LIBCPP_WEAK
+void
+operator delete(void* ptr, std::__type_descriptor_t) noexcept
+{
+    ::operator delete(ptr);
+}
+
+_LIBCPP_WEAK
+void
+operator delete[](void* ptr, std::__type_descriptor_t) noexcept
+{
+    ::operator delete[](ptr);
+}
+
 #if !defined(_LIBCPP_HAS_NO_LIBRARY_ALIGNED_ALLOCATION)
 
 _LIBCPP_WEAK
